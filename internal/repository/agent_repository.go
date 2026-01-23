@@ -18,6 +18,8 @@ func NewAgentRepository(
 	}
 }
 
+var _ domain.AgentRepositoryInterface = (*AgentRepository)(nil)
+
 type AgentRepository struct {
 	db *gorm.DB
 }
