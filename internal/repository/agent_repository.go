@@ -29,7 +29,7 @@ func (ar *AgentRepository) Save(ctx context.Context, agent *domain.Agent) (err e
 		Save(agent).
 		Error
 	if err != nil {
-		logger.Error("failed to save agent", zap.Error(err))
+		logger.Error("error saving agent", zap.Error(err))
 		err = errs.NewDatabaseError(err)
 	}
 

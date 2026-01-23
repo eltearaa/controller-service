@@ -35,7 +35,7 @@ func (auc *AgentUseCase) RegisterAgent(ctx context.Context) (registerAgentRespon
 	}
 	err = auc.agentRepository.Save(ctx, agent)
 	if err != nil {
-		logger.Error("error to save agent", zap.Error(err))
+		logger.Error("error registering agent", zap.Error(err))
 		return nil, err
 	}
 
