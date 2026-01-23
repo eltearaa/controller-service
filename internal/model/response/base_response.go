@@ -10,7 +10,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-type BaseResponse struct {
+type Base struct {
 	RequestID string `json:"request_id,omitempty"`
 	Message   string `json:"message"`
 	Data      any    `json:"data,omitempty"`
@@ -18,10 +18,9 @@ type BaseResponse struct {
 
 func SetSuccessResponse(c *fiber.Ctx, code int, message string, data any) error {
 	return c.Status(code).
-		JSON(&BaseResponse{
-			RequestID: infracontext.GetRequestIDFromContext(c.Context()),
-			Message:   message,
-			Data:      data,
+		JSON(&Base{
+			Message: message,
+			Data:    data,
 		})
 }
 
@@ -31,14 +30,14 @@ func SetErrorResponse(c *fiber.Ctx, err error) error {
 	var errorBuilder *errs.ErrorBuilder
 	if errors.As(err, &errorBuilder) {
 		return c.Status(errorBuilder.StatusCode).
-			JSON(&BaseResponse{
+			JSON(&Base{
 				RequestID: requestID,
 				Message:   errorBuilder.ErrorMessage(),
 			})
 	}
 
 	return c.Status(http.StatusInternalServerError).
-		JSON(&BaseResponse{
+		JSON(&Base{
 			RequestID: requestID,
 			Message:   err.Error(),
 		})
@@ -46,7 +45,7 @@ func SetErrorResponse(c *fiber.Ctx, err error) error {
 
 func SetMiddlewareResponse(w http.ResponseWriter, code int, message string) {
 	w.WriteHeader(code)
-	baseResponse := BaseResponse{
+	baseResponse := Base{
 		Message: message,
 	}
 
