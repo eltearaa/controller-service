@@ -1,10 +1,5 @@
 package errs
 
-import (
-	"fmt"
-	"strings"
-)
-
 type ErrorBuilder struct {
 	StatusCode  int
 	Message     string
@@ -32,18 +27,9 @@ func (eb *ErrorBuilder) SetOriginError(err error) {
 }
 
 func (eb *ErrorBuilder) Error() string {
-	var sb strings.Builder
-	sb.Grow(512)
+	return eb.OriginError.Error()
+}
 
-	sb.WriteString("status=")
-	sb.WriteString(fmt.Sprint(eb.StatusCode))
-	sb.WriteString("; message=")
-	sb.WriteString(fmt.Sprint(eb.Message))
-
-	if eb.OriginError != nil {
-		sb.WriteString("; error=")
-		sb.WriteString(fmt.Sprint(eb.OriginError))
-	}
-
-	return sb.String()
+func (eb *ErrorBuilder) ErrorMessage() string {
+	return eb.Message
 }
