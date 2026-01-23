@@ -69,7 +69,12 @@ func runHTTPServer(_ *cobra.Command, _ []string) {
 		AppName:       "Controller Service V1.0",
 	})
 
-	rest.SetupRoutes(restServer, agentHandler, configurationHandler)
+	rest.SetupRoutes(
+		restServer,
+		agentHandler,
+		configurationHandler,
+		agentUseCase,
+	)
 
 	err := restServer.Listen(fmt.Sprintf(":%s", config.GetServicePort()))
 	if err != nil {
