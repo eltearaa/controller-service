@@ -10,7 +10,8 @@ import (
 )
 
 type AgentUseCaseInterface interface {
-	RegisterAgent(ctx context.Context) (registerAgentResponse *response.RegisterAgentResponse, err error)
+	RegisterAgent(ctx context.Context) (registerAgentResponse *response.RegisterAgent, err error)
+	AuthenticateAgentToken(ctx context.Context, agentToken string) (isAuthenticated bool, err error)
 }
 
 func NewAgentUseCase(
@@ -27,7 +28,20 @@ type AgentUseCase struct {
 	agentRepository domain.AgentRepositoryInterface
 }
 
-func (auc *AgentUseCase) RegisterAgent(ctx context.Context) (registerAgentResponse *response.RegisterAgentResponse, err error) {
+func (auc *AgentUseCase) AuthenticateAgentToken(ctx context.Context, agentToken string) (isAuthenticated bool, err error) {
+	logger := log.Get(ctx).With(zap.String("agentToken", agentToken))
+
+	exists, err := auc.agentRepository.ExistsByID(ctx, agentToken)
+	if err != nil {
+		logger.Error("agent token not authenticated", zap.Error(err))
+		return
+	}
+
+	isAuthenticated = exists
+	return
+}
+
+func (auc *AgentUseCase) RegisterAgent(ctx context.Context) (registerAgentResponse *response.RegisterAgent, err error) {
 	logger := log.Get(ctx)
 
 	agent := &domain.Agent{
@@ -39,7 +53,7 @@ func (auc *AgentUseCase) RegisterAgent(ctx context.Context) (registerAgentRespon
 		return nil, err
 	}
 
-	registerAgentResponse = &response.RegisterAgentResponse{
+	registerAgentResponse = &response.RegisterAgent{
 		AgentID:             agent.ID.String(),
 		PollURL:             "/config",
 		PollIntervalSeconds: agent.PollIntervalSeconds,
