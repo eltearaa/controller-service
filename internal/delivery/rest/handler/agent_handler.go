@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"net/http"
+
 	"github.com/eltearaa/controller-service/internal/infrastructure/log"
 	"github.com/eltearaa/controller-service/internal/model/response"
 	"github.com/eltearaa/controller-service/internal/usecase"
@@ -31,5 +33,5 @@ func (ah *AgentHandler) RegisterAgent(c *fiber.Ctx) error {
 		return response.SetErrorResponse(c, err)
 	}
 
-	return response.SetSuccessResponse(c, "success registering new agent", agentInformation)
+	return response.SetSuccessResponse(c, http.StatusCreated, "success registering new agent", agentInformation)
 }

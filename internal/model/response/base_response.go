@@ -5,35 +5,42 @@ import (
 	"errors"
 	"net/http"
 
+	infracontext "github.com/eltearaa/controller-service/internal/infrastructure/context"
 	"github.com/eltearaa/controller-service/internal/infrastructure/errs"
 	"github.com/gofiber/fiber/v2"
 )
 
 type BaseResponse struct {
-	Message string `json:"message"`
-	Data    any    `json:"data,omitempty"`
+	RequestID string `json:"request_id,omitempty"`
+	Message   string `json:"message"`
+	Data      any    `json:"data,omitempty"`
 }
 
-func SetSuccessResponse(c *fiber.Ctx, message string, data any) error {
-	return c.Status(fiber.StatusOK).
+func SetSuccessResponse(c *fiber.Ctx, code int, message string, data any) error {
+	return c.Status(code).
 		JSON(&BaseResponse{
-			Message: message,
-			Data:    data,
+			RequestID: infracontext.GetRequestIDFromContext(c.Context()),
+			Message:   message,
+			Data:      data,
 		})
 }
 
 func SetErrorResponse(c *fiber.Ctx, err error) error {
+	requestID := infracontext.GetRequestIDFromContext(c.Context())
+
 	var errorBuilder *errs.ErrorBuilder
 	if errors.As(err, &errorBuilder) {
 		return c.Status(errorBuilder.StatusCode).
 			JSON(&BaseResponse{
-				Message: errorBuilder.Error(),
+				RequestID: requestID,
+				Message:   errorBuilder.ErrorMessage(),
 			})
 	}
 
 	return c.Status(http.StatusInternalServerError).
 		JSON(&BaseResponse{
-			Message: err.Error(),
+			RequestID: requestID,
+			Message:   err.Error(),
 		})
 }
 
