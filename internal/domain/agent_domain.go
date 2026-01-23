@@ -2,6 +2,7 @@ package domain
 
 import (
 	"context"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -12,7 +13,8 @@ type AgentRepositoryInterface interface {
 
 type Agent struct {
 	ID                  uuid.UUID `gorm:"type:uuid;primaryKey;default:gen_random_uuid();column:id"`
-	PollIntervalSeconds int64     `gorm:"type:int;column:poll_interval_seconds"`
+	PollIntervalSeconds int64     `gorm:"column:poll_interval_seconds"`
+	CreatedAt           time.Time `gorm:"column:created_at"`
 }
 
 func (Agent) TableName() string {
