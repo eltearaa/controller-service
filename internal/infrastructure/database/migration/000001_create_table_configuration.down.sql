@@ -1,1 +1,1 @@
-DROP TABLE IF EXISTS "controller-service";
+DROP TABLE IF EXISTS "configuration";
