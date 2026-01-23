@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS "configuration" (
+    id BIGSERIAL PRIMARY KEY
+);
