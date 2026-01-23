@@ -24,6 +24,20 @@ type ConfigurationRepository struct {
 	db *gorm.DB
 }
 
+func (cr *ConfigurationRepository) GetLatestByID(ctx context.Context) (configuration *domain.Configuration, err error) {
+	logger := log.Get(ctx)
+
+	err = cr.db.WithContext(ctx).
+		Last(&configuration).
+		Error
+	if err != nil {
+		logger.Error("error getting latest configuration", zap.Error(err))
+		err = errs.NewDatabaseError(err)
+	}
+
+	return
+}
+
 func (cr *ConfigurationRepository) Save(ctx context.Context, configuration *domain.Configuration) (err error) {
 	logger := log.Get(ctx).With(zap.Any("configuration", configuration))
 

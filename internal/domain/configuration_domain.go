@@ -9,6 +9,7 @@ import (
 
 type ConfigurationRepositoryInterface interface {
 	Save(ctx context.Context, configuration *Configuration) error
+	GetLatestByID(ctx context.Context) (configuration *Configuration, err error)
 }
 
 type Configuration struct {
