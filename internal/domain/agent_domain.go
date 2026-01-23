@@ -9,6 +9,7 @@ import (
 
 type AgentRepositoryInterface interface {
 	Save(ctx context.Context, agent *Agent) (err error)
+	ExistsByID(ctx context.Context, id string) (exists bool, err error)
 }
 
 type Agent struct {
