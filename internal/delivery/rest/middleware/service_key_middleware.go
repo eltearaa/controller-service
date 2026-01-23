@@ -9,8 +9,8 @@ import (
 
 func ServiceKeyMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		header := r.Header.Get("x-service-key")
-		if header != config.GetServiceKey() {
+		serviceKey := r.Header.Get("x-service-key")
+		if serviceKey != config.GetServiceKey() {
 			response.SetMiddlewareResponse(w, http.StatusUnauthorized, http.StatusText(http.StatusUnauthorized))
 			return
 		}
