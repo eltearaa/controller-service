@@ -4,23 +4,27 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/eltearaa/controller-service/internal/delivery/rest"
+	"github.com/eltearaa/controller-service/internal/delivery/rest/handler"
 	"github.com/eltearaa/controller-service/internal/infrastructure/config"
 	"github.com/eltearaa/controller-service/internal/infrastructure/database"
 	"github.com/eltearaa/controller-service/internal/infrastructure/log"
+	"github.com/eltearaa/controller-service/internal/repository"
+	"github.com/eltearaa/controller-service/internal/usecase"
 	"go.uber.org/zap"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/spf13/cobra"
 )
 
-var http = &cobra.Command{
-	Use:   "http",
+var server = &cobra.Command{
+	Use:   "server",
 	Short: "Run REST server",
 	Run:   runHTTPServer,
 }
 
 func init() {
-	root.AddCommand(http)
+	root.AddCommand(server)
 }
 
 func runHTTPServer(_ *cobra.Command, _ []string) {
@@ -34,7 +38,7 @@ func runHTTPServer(_ *cobra.Command, _ []string) {
 		}
 	}()
 
-	_ = database.NewDB(ctx, &database.Configuration{
+	db := database.NewDB(ctx, &database.Configuration{
 		Host:                  config.GetDBHost(),
 		Port:                  config.GetDBPort(),
 		User:                  config.GetDBUser(),
@@ -47,12 +51,19 @@ func runHTTPServer(_ *cobra.Command, _ []string) {
 		SSLMode:               config.GetDBSSLMode(),
 	})
 
+	agentRepository := repository.NewAgentRepository(db)
+
+	agentUseCase := usecase.NewAgentUseCase(agentRepository)
+
+	agentHandler := handler.NewAgentHandler(agentUseCase)
+
 	restServer := fiber.New(fiber.Config{
 		Prefork:       true,
 		CaseSensitive: true,
-		StrictRouting: true,
 		AppName:       "Controller Service V1.0",
 	})
+
+	rest.SetupRoutes(restServer, agentHandler)
 
 	err := restServer.Listen(fmt.Sprintf(":%s", config.GetServicePort()))
 	if err != nil {
