@@ -10,14 +10,16 @@ import (
 func SetupRoutes(
 	app *fiber.App,
 	agentHandler *handler.AgentHandler,
+	configurationHandler *handler.ConfigurationHandler,
 ) {
 	root := app.Group("/api/v1")
 	root.Use(adaptor.HTTPMiddleware(middleware.ContextMiddleware))
-	root.Use(adaptor.HTTPMiddleware(middleware.ServiceKeyMiddleware))
 
 	agent := root.Group("/agents")
+	agent.Use(adaptor.HTTPMiddleware(middleware.ServiceKeyMiddleware))
 	agent.Post("/", agentHandler.RegisterAgent)
 
 	config := root.Group("/config")
 	config.Use(adaptor.HTTPMiddleware(middleware.AuthenticationMiddleware))
+	config.Post("/", configurationHandler.CreateConfiguration)
 }
