@@ -6,11 +6,11 @@ import (
 	"gorm.io/datatypes"
 )
 
-type CreateConfigurationRequest struct {
+type CreateConfiguration struct {
 	URL string `json:"url" validate:"required,url"`
 }
 
-func (ccr *CreateConfigurationRequest) ToJSON() (resultJSON datatypes.JSON, err error) {
+func (ccr *CreateConfiguration) ToJSON() (resultJSON datatypes.JSON, err error) {
 	resultJSON, err = json.Marshal(ccr)
 	return
 }

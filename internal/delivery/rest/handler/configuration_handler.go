@@ -33,7 +33,7 @@ func (ch *ConfigurationHandler) CreateConfiguration(c *fiber.Ctx) error {
 	ctx := c.Context()
 	logger := log.Get(ctx)
 
-	createConfigurationRequest := new(request.CreateConfigurationRequest)
+	createConfigurationRequest := new(request.CreateConfiguration)
 	err := c.BodyParser(createConfigurationRequest)
 	if err != nil {
 		logger.Error("error parsing body", zap.Error(err))
@@ -62,4 +62,17 @@ func (ch *ConfigurationHandler) CreateConfiguration(c *fiber.Ctx) error {
 	}
 
 	return response.SetSuccessResponse(c, http.StatusCreated, "success creating configuration", nil)
+}
+
+func (ch *ConfigurationHandler) GetConfiguration(c *fiber.Ctx) error {
+	ctx := c.Context()
+	logger := log.Get(ctx)
+
+	latestConfiguration, err := ch.configurationUseCase.GetLatestConfiguration(ctx)
+	if err != nil {
+		logger.Error("error getting latest configuration", zap.Error(err))
+		return response.SetErrorResponse(c, err)
+	}
+
+	return response.SetSuccessResponse(c, http.StatusOK, "success getting latest configuration", latestConfiguration)
 }
