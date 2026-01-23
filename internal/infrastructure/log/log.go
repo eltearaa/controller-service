@@ -5,6 +5,7 @@ import (
 	"sync"
 
 	"github.com/eltearaa/controller-service/internal/infrastructure/config"
+	infracontext "github.com/eltearaa/controller-service/internal/infrastructure/context"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
@@ -12,8 +13,8 @@ import (
 var log *zap.Logger
 
 func Get(ctx context.Context) *zap.Logger {
-	if requestID, ok := ctx.Value(requestIDContextKey).(string); ok {
-		return log.With(zap.String(requestIDContextKey.String(), requestID))
+	if requestID, ok := ctx.Value(infracontext.RequestIDContextKey).(string); ok {
+		return log.With(zap.String(infracontext.RequestIDContextKey.String(), requestID))
 	}
 
 	return log

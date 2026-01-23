@@ -1,4 +1,4 @@
-package log
+package context
 
 type contextKey string
 
@@ -7,5 +7,5 @@ func (ck contextKey) String() string {
 }
 
 var (
-	requestIDContextKey contextKey = "requestID"
+	RequestIDContextKey contextKey = "requestID"
 )
