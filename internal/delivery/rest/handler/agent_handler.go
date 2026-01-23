@@ -1,0 +1,35 @@
+package handler
+
+import (
+	"github.com/eltearaa/controller-service/internal/infrastructure/log"
+	"github.com/eltearaa/controller-service/internal/model/response"
+	"github.com/eltearaa/controller-service/internal/usecase"
+	"github.com/go-playground/validator/v10"
+	"github.com/gofiber/fiber/v2"
+	"go.uber.org/zap"
+)
+
+type AgentHandler struct {
+	agentUseCase usecase.AgentUseCaseInterface
+
+	validator *validator.Validate
+}
+
+func NewAgentHandler(agentUseCase usecase.AgentUseCaseInterface) *AgentHandler {
+	return &AgentHandler{
+		agentUseCase: agentUseCase,
+	}
+}
+
+func (ah *AgentHandler) RegisterAgent(c *fiber.Ctx) error {
+	ctx := c.Context()
+	logger := log.Get(ctx)
+
+	agentInformation, err := ah.agentUseCase.RegisterAgent(ctx)
+	if err != nil {
+		logger.Error("error registering agent", zap.Error(err))
+		return response.SetErrorResponse(c, err)
+	}
+
+	return response.SetSuccessResponse(c, "success registering new agent", agentInformation)
+}
