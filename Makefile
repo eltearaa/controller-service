@@ -1,4 +1,4 @@
-.PHONY: run
+.PHONY: run migrate-create
 
 run:
 	@echo "Running controller-service"
