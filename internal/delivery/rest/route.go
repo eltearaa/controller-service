@@ -17,6 +17,7 @@ func SetupRoutes(
 	agentUseCase usecase.AgentUseCaseInterface,
 ) {
 	root := app.Group("/api/v1")
+	root.Use(middleware.RecoverMiddleware())
 	root.Use(adaptor.HTTPMiddleware(middleware.ContextMiddleware))
 
 	agent := root.Group("/agents")
