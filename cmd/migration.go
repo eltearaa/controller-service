@@ -75,7 +75,7 @@ func runMigration(_ *cobra.Command, args []string) {
 
 	dbMigration, err := migrate.NewWithDatabaseInstance(
 		"file://internal/infrastructure/database/migration",
-		"database",
+		"postgres",
 		driver,
 	)
 	if err != nil {
@@ -88,8 +88,11 @@ func runMigration(_ *cobra.Command, args []string) {
 	case downMigration:
 		err = dbMigration.Down()
 	}
-	if err != nil {
-		logger.Fatal("failed to run migration", zap.Error(err))
+	switch err {
+	case migrate.ErrNoChange:
+		logger.Info("no migration change")
+	default:
+		logger.Fatal("error running migration", zap.Error(err))
 	}
 
 	logger.Info("migrated successfully")
