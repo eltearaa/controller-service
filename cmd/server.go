@@ -64,7 +64,7 @@ func runHTTPServer(_ *cobra.Command, _ []string) {
 	configurationHandler := handler.NewConfigurationHandler(configurationUseCase, structValidator)
 
 	restServer := fiber.New(fiber.Config{
-		Prefork:       true,
+		Prefork:       false,
 		CaseSensitive: true,
 		AppName:       "Controller Service V1.0",
 	})
