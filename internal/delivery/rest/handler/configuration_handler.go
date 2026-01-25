@@ -29,6 +29,22 @@ func NewConfigurationHandler(
 	}
 }
 
+// CreateConfiguration godoc
+//
+//	@Summary		Create a new configuration
+//	@Description	Create a new configuration in the system
+//	@Tags			config
+//	@Accept			json
+//	@Produce		json
+//
+//	@Param			x-admin-key	header		string						true	"Admin Key for authentication"
+//	@Param			body		body		request.CreateConfiguration	true	"Configuration data"
+//
+//	@Success		201			{object}	response.Base				"success creating configuration"
+//	@Failure		400			{object}	response.Base				"Bad Request"
+//	@Failure		401			{object}	response.Base				"Unauthorized"
+//	@Failure		500			{object}	response.Base				"Internal Server Error"
+//	@Router			/config [post]
 func (ch *ConfigurationHandler) CreateConfiguration(c *fiber.Ctx) error {
 	ctx := c.Context()
 	logger := log.Get(ctx)
@@ -64,6 +80,20 @@ func (ch *ConfigurationHandler) CreateConfiguration(c *fiber.Ctx) error {
 	return response.SetSuccessResponse(c, http.StatusCreated, "success creating configuration", nil)
 }
 
+// GetConfiguration godoc
+//
+//	@Summary		Get latest configuration
+//	@Description	Retrieve the latest configuration from the system
+//	@Tags			config
+//	@Produce		json
+//
+//	@Param			Authorization	header		string			true	"Bearer Key for authentication"
+//
+//	@Success		200				{object}	response.Base	"success getting latest configuration"
+//	@Failure		401				{object}	response.Base	"Unauthorized"
+//	@Failure		404				{object}	response.Base	"Not Found"
+//	@Failure		500				{object}	response.Base	"Internal Server Error"
+//	@Router			/config [get]
 func (ch *ConfigurationHandler) GetConfiguration(c *fiber.Ctx) error {
 	ctx := c.Context()
 	logger := log.Get(ctx)

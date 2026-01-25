@@ -23,6 +23,20 @@ func NewAgentHandler(agentUseCase usecase.AgentUseCaseInterface) *AgentHandler {
 	}
 }
 
+// RegisterAgent godoc
+//
+//	@Summary		Register a new agent
+//	@Description	Register a new agent in the system
+//	@Tags			agents
+//	@Produce		json
+//
+//	@Param			x-service-key	header		string			true	"Service Key for authentication"
+//
+//	@Success		201				{object}	response.Base	"success registering new agent"
+//	@Failure		401				{object}	response.Base	"Unauthorized"
+//	@Failure		400				{object}	response.Base	"Bad Request"
+//	@Failure		500				{object}	response.Base	"Internal Server Error"
+//	@Router			/agents [post]
 func (ah *AgentHandler) RegisterAgent(c *fiber.Ctx) error {
 	ctx := c.Context()
 	logger := log.Get(ctx)
