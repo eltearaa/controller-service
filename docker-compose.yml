@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: controller-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: controller-service
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: migrate-service
+    env_file:
+      - .env
+    volumes:
+      - ./.env:/app/.env:ro
+    command: [ "./controller-service", "migration", "up" ]  # Override default CMD
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_network
+    restart: "no"  # Don't restart - run once only
+
+  controller:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: controller-service
+    env_file:
+      - .env  # Loads all environment variables from .env file
+    command: ["./controller-service", "server"]
+    volumes:
+      - ./.env:/app/.env:ro
+    ports:
+      - "8080:8080"  # Uses env var with fallback to 8080
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  app_network:
+    driver: bridge
