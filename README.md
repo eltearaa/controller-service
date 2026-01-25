@@ -78,7 +78,7 @@ SERVICE_NAME=controller-service
 SERVICE_PORT=8080
 SERVICE_LOG_LEVEL=0
 
-DB_HOST=localhost
+DB_HOST=postgres
 DB_PORT=5432
 DB_NAME=controller-service
 DB_USER=postgres
