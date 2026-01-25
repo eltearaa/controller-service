@@ -14,7 +14,6 @@ Central configuration management service.
 
 ```bash
 docker-compose up -d
-make run server
 ```
 
 ### Manual Setup
