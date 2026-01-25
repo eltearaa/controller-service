@@ -59,13 +59,15 @@ make run server
 │   │   └── response/        # API response models
 │   ├── repository/          # Data access layer
 │   └── usecase/             # Business logic
+├── .env                     # Environment variables
+├── .env.example             # Environment variables template
+├── .gitignore               # Git ignore configuration
 ├── docker-compose.yml       # Docker services configuration
 ├── Dockerfile               # Container image definition
 ├── go.mod                   # Go dependencies
 ├── main.go                  # Application entry point
 ├── Makefile                 # Build and development commands
-├── README.md
-└── .env                     # Environment variables
+└── README.md
 ```
 
 ## Configuration
@@ -89,8 +91,8 @@ DB_MAX_OPEN_CONN=100
 DB_CONN_MAX_IDLE_TIME=10m
 DB_CONN_MAX_LIFE_TIME=30m
 
-ADMIN_KEY=b18v6gv2vU01Lrsnbm6jwJVCJMCNAXtf
-SERVICE_KEY=TxbZlOgA8gdoSj9C6gtZSmcAAiY2WyCg
+ADMIN_API_KEY=b18v6gv2vU01Lrsnbm6jwJVCJMCNAXtf
+SERVICE_API_KEY=TxbZlOgA8gdoSj9C6gtZSmcAAiY2WyCg
 ```
 
 ## Development
