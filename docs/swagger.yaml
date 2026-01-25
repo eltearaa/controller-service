@@ -1,0 +1,120 @@
+definitions:
+  request.CreateConfiguration:
+    properties:
+      url:
+        type: string
+    required:
+    - url
+    type: object
+  response.Base:
+    properties:
+      data: {}
+      message:
+        type: string
+      request_id:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /agents:
+    post:
+      description: Register a new agent in the system
+      parameters:
+      - description: Service Key for authentication
+        in: header
+        name: x-service-key
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: success registering new agent
+          schema:
+            $ref: '#/definitions/response.Base'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Base'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Base'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Base'
+      summary: Register a new agent
+      tags:
+      - agents
+  /config:
+    get:
+      description: Retrieve the latest configuration from the system
+      parameters:
+      - description: Bearer Key for authentication
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: success getting latest configuration
+          schema:
+            $ref: '#/definitions/response.Base'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Base'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Base'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Base'
+      summary: Get latest configuration
+      tags:
+      - config
+    post:
+      consumes:
+      - application/json
+      description: Create a new configuration in the system
+      parameters:
+      - description: Admin Key for authentication
+        in: header
+        name: x-admin-key
+        required: true
+        type: string
+      - description: Configuration data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateConfiguration'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: success creating configuration
+          schema:
+            $ref: '#/definitions/response.Base'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Base'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Base'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Base'
+      summary: Create a new configuration
+      tags:
+      - config
+swagger: "2.0"
