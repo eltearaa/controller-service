@@ -24,8 +24,8 @@ type configuration struct {
 	DBConnectionMaxIdleTime time.Duration
 	DBConnectionMaxLifeTime time.Duration
 
-	AdminKey   string
-	ServiceKey string
+	AdminAPIKey   string
+	ServiceAPIKey string
 }
 
 var config *configuration
@@ -86,12 +86,12 @@ func GetDBConnectionMaxLifeTime() time.Duration {
 	return config.DBConnectionMaxLifeTime
 }
 
-func GetAdminKey() string {
-	return config.AdminKey
+func GetAPIAdminKey() string {
+	return config.AdminAPIKey
 }
 
-func GetServiceKey() string {
-	return config.ServiceKey
+func GetServiceAPIKey() string {
+	return config.ServiceAPIKey
 }
 
 func init() {
@@ -122,7 +122,7 @@ func init() {
 		DBConnectionMaxIdleTime: viper.GetDuration("DB_CONN_MAX_IDLE_TIME"),
 		DBConnectionMaxLifeTime: viper.GetDuration("DB_CONN_MAX_LIFE_TIME"),
 
-		AdminKey:   viper.GetString("ADMIN_KEY"),
-		ServiceKey: viper.GetString("SERVICE_KEY"),
+		AdminAPIKey:   viper.GetString("ADMIN_API_KEY"),
+		ServiceAPIKey: viper.GetString("SERVICE_API_KEY"),
 	}
 }

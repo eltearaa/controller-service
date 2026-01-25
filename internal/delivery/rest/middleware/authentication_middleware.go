@@ -12,7 +12,7 @@ import (
 func AdminAuthenticationMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		adminKey := r.Header.Get("x-admin-key")
-		if adminKey != config.GetAdminKey() {
+		if adminKey != config.GetAPIAdminKey() {
 			response.SetMiddlewareResponse(w, http.StatusUnauthorized, http.StatusText(http.StatusUnauthorized))
 			return
 		}
