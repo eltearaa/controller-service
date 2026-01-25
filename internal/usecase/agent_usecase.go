@@ -55,7 +55,7 @@ func (auc *AgentUseCase) RegisterAgent(ctx context.Context) (registerAgentRespon
 
 	registerAgentResponse = &response.RegisterAgent{
 		AgentID:             agent.ID.String(),
-		PollURL:             "/config",
+		PollPath:            "/config",
 		PollIntervalSeconds: agent.PollIntervalSeconds,
 	}
 	return
