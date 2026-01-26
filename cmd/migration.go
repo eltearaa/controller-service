@@ -88,10 +88,10 @@ func runMigration(_ *cobra.Command, args []string) {
 	case downMigration:
 		err = dbMigration.Down()
 	}
-	switch err {
-	case migrate.ErrNoChange:
+	switch {
+	case errors.Is(err, migrate.ErrNoChange):
 		logger.Info("no migration change")
-	default:
+	case err != nil:
 		logger.Fatal("error running migration", zap.Error(err))
 	}
 
